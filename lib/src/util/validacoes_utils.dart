@@ -18,8 +18,11 @@ class ValidacoesUtils {
   /// Quantidade de dígitos de um CNPJ.
   static const int tamanhoCnpj = 14;
 
-  // Padrão regex para limpeza
-  static final RegExp _apenasDigitos = RegExp(r'[^\d]');
+  // Padrão regex para limpeza: mantém letras e dígitos
+  static final RegExp _naoAlfanumerico = RegExp(r'[^0-9A-Za-z]');
+
+  // Formato do CNPJ (numérico ou alfanumérico): 12 caracteres [0-9A-Z] + 2 dígitos
+  static final RegExp _formatoCnpj = RegExp(r'^[0-9A-Z]{12}[0-9]{2}$');
 
   static List<String> cpfEcnpjDeTeste = [
     '00000000000100',
@@ -129,10 +132,13 @@ class ValidacoesUtils {
     }
   }
 
-  /// Limpa a formatação do número do documento, removendo todos os caracteres não numéricos
+  /// Limpa a formatação do número do documento, removendo pontuação e espaços.
+  ///
+  /// Mantém letras (CNPJ alfanumérico, vigência jul/2026), convertidas para maiúsculas.
+  /// Para CPF e CNPJ numérico o resultado continua apenas com dígitos.
   static String cleanDocumentNumber(String numero) {
     if (numero.isEmpty) return '';
-    return numero.replaceAll(_apenasDigitos, '');
+    return numero.replaceAll(_naoAlfanumerico, '').toUpperCase();
   }
 
   /// Valida se é um CPF válido (formato e dígitos verificadores)
@@ -165,10 +171,10 @@ class ValidacoesUtils {
     // Verificar tamanho
     if (cleanCnpj.length != tamanhoCnpj) return false;
 
-    // Verificar se contém apenas dígitos
-    if (!RegExp(r'^\d+$').hasMatch(cleanCnpj)) return false;
+    // Formato: 12 caracteres alfanuméricos (A-Z ou 0-9) + 2 dígitos verificadores
+    if (!_formatoCnpj.hasMatch(cleanCnpj)) return false;
 
-    // Verificar se todos os dígitos são iguais (CNPJs inválidos conhecidos)
+    // Verificar se todos os caracteres são iguais (CNPJs inválidos conhecidos)
     if (_isAllDigitsEqual(cleanCnpj)) return false;
 
     // Validar dígitos verificadores
@@ -219,29 +225,32 @@ class ValidacoesUtils {
 
   /// Valida dígitos verificadores do CNPJ usando algoritmo oficial
   static bool _validateCnpjDigits(String cnpj) {
-    // Primeiro dígito verificador
+    // Valor de cada caractere: dígito = 0-9; letra = código ASCII - 48 (A=17 ... Z=42)
+    final valores = cnpj.codeUnits.map((c) => c - 48).toList();
+
+    // Primeiro dígito verificador (12 primeiras posições)
     int sum = 0;
     int weight = 2;
     for (int i = 11; i >= 0; i--) {
-      sum += int.parse(cnpj[i]) * weight;
+      sum += valores[i] * weight;
       weight = weight == 9 ? 2 : weight + 1;
     }
     int firstDigit = sum % 11;
     firstDigit = firstDigit < 2 ? 0 : 11 - firstDigit;
 
-    if (int.parse(cnpj[12]) != firstDigit) return false;
+    if (valores[12] != firstDigit) return false;
 
     // Segundo dígito verificador
     sum = 0;
     weight = 2;
     for (int i = 12; i >= 0; i--) {
-      sum += int.parse(cnpj[i]) * weight;
+      sum += valores[i] * weight;
       weight = weight == 9 ? 2 : weight + 1;
     }
     int secondDigit = sum % 11;
     secondDigit = secondDigit < 2 ? 0 : 11 - secondDigit;
 
-    return int.parse(cnpj[13]) == secondDigit;
+    return valores[13] == secondDigit;
   }
 
   // ===== VALIDAÇÕES ESPECÍFICAS DO SERPRO =====
