@@ -1,4 +1,10 @@
 
+## [2.0.18] - 2026-12-08
+- Correção: CNPJ alfanumérico (Receita Federal, vigência jul/2026) era rejeitado na validação e tinha as letras removidas na limpeza do documento, o que podia gerar pedido com número de autor errado.
+- `ValidacoesUtils.cleanDocumentNumber` mantém letras (em maiúsculas); CPF e CNPJ numérico não mudam.
+- `ValidacoesUtils.isValidCnpj` aceita 12 caracteres `[0-9A-Z]` seguidos de 2 dígitos verificadores numéricos.
+- Novos testes em `test/util/validacoes_utils_cnpj_alfanumerico_test.dart`.
+
 ## [2.0.16] - 2026-04-28
 - Correção de bugs.
 - Ajuste de serviço
