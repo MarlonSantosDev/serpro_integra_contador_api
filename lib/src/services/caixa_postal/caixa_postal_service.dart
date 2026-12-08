@@ -90,7 +90,9 @@ class CaixaPostalService {
     if (ponteiroPagina != null && ponteiroPagina.isNotEmpty) {
       dadosMap['ponteiroPagina'] = ponteiroPagina;
     } else if (indicadorPagina == 0) {
-      dadosMap['ponteiroPagina'] = '00000000000000';
+      // O SERPRO exige exatamente 24 dígitos no ponteiro da primeira página (validado em
+      // 2026-12-08). Com 14 zeros a requisição é rejeitada (EntradaIncorreta-CAIXAPOSTAL-0C).
+      dadosMap['ponteiroPagina'] = '000000000000000000000000';
     }
 
     final request = BaseRequest(

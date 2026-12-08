@@ -87,7 +87,7 @@ Objeto Dados:
 | statusLeitura | Status lida/não-lida da mensagem. | Number(1) | 0 – Não se aplica 1 – Lida 2 – Não Lida | SIM |
 | indicadorFavorito | Indicador favorita/não favorita da mensagem. | Number(1) | 0 – Não favorita 1 –Favorita | NÃO |
 | indicadorPagina | Indicador da página que está sendo solicitada. | Number(1) | 0 – Página inicial (contém as mensagens mais recentes) 1 – Página não-inicial | SIM |
-| ponteiroPagina | Ponteiro para página. Deve ser preenchido caso se escolha página não-inicial. | Number(14) | \-- | NÃO |
+| ponteiroPagina | Ponteiro para página. Deve ser preenchido caso se escolha página não-inicial. Primeira página: 24 zeros (validado em 2026-12-08). | Number(24) | \-- | NÃO |
 
 **_Exemplo: conteúdo body json de entrada_**
 
@@ -477,7 +477,7 @@ Objeto Dados:
 | statusLeitura | Status lida/não-lida da mensagem. | Number(1) | 0 – Não se aplica 1 – Lida 2 – Não Lida | SIM |
 | indicadorFavorito | Indicador favorita/não favorita da mensagem. | Number(1) | 0 – Não favorita 1 –Favorita | NÃO |
 | indicadorPagina | Indicador da página que está sendo solicitada. | Number(1) | 0 – Página inicial (contém as mensagens mais recentes) 1 – Página não-inicial | SIM |
-| ponteiroPagina | Ponteiro para página. Deve ser preenchido caso se escolha página não-inicial. | Number(14) | \-- | NÃO |
+| ponteiroPagina | Ponteiro para página. Deve ser preenchido caso se escolha página não-inicial. Primeira página: 24 zeros (validado em 2026-12-08). | Number(24) | \-- | NÃO |
 
 **_Exemplo: conteúdo body json de entrada_**
 

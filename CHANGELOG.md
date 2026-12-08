@@ -1,3 +1,8 @@
+## [2.0.19] - 2026-12-08
+- Correção: `CaixaPostalService` enviava `ponteiroPagina` com 14 zeros na primeira página. O SERPRO exige 24 dígitos e rejeitava com `EntradaIncorreta-CAIXAPOSTAL-0C` (HTTP 500). Agora envia 24 zeros.
+- Novos testes em `test/services/caixa_postal_service_ponteiro_test.dart`.
+- Documentação `bk.cursor/rules/caixapostal.mdc`: tamanho do `ponteiroPagina` atualizado para 24.
+
 
 ## [2.0.18] - 2026-12-08
 - Correção: CNPJ alfanumérico (Receita Federal, vigência jul/2026) era rejeitado na validação e tinha as letras removidas na limpeza do documento, o que podia gerar pedido com número de autor errado.
