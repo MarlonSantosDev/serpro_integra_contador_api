@@ -403,6 +403,11 @@
       "dependencies": []
     },
     {
+      "name": "vector_math",
+      "version": "2.4.4",
+      "dependencies": []
+    },
+    {
       "name": "material_color_utilities",
       "version": "0.13.0",
       "dependencies": [
@@ -532,11 +537,6 @@
         "meta",
         "path"
       ]
-    },
-    {
-      "name": "vector_math",
-      "version": "2.4.4",
-      "dependencies": []
     }
   ],
   "configVersion": 1
