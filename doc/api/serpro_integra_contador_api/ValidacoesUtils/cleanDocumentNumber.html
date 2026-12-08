@@ -63,7 +63,9 @@
     </section>
     
 <section class="desc markdown">
-  <p>Limpa a formatação do número do documento, removendo todos os caracteres não numéricos</p>
+  <p>Limpa a formatação do número do documento, removendo pontuação e espaços.</p>
+<p>Mantém letras (CNPJ alfanumérico, vigência jul/2026), convertidas para maiúsculas.
+Para CPF e CNPJ numérico o resultado continua apenas com dígitos.</p>
 </section>
 
 
@@ -72,7 +74,7 @@
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">static String cleanDocumentNumber(String numero) {
   if (numero.isEmpty) return &#39;&#39;;
-  return numero.replaceAll(_apenasDigitos, &#39;&#39;);
+  return numero.replaceAll(_naoAlfanumerico, &#39;&#39;).toUpperCase();
 }</code></pre>
 </section>
 
@@ -101,7 +103,7 @@
 <footer>
   <span class="no-break">
     serpro_integra_contador_api
-      2.0.16
+      2.0.18
   </span>
   
 </footer>

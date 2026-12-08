@@ -19,37 +19,67 @@ void main() {
     'ZHGWK9W5000152',
   ];
 
-  const cnpjsNumericos = ['19387925000165', '04550497000172', '04550497228602', '84412501000175'];
+  const cnpjsNumericos = [
+    '19387925000165',
+    '04550497000172',
+    '04550497228602',
+    '84412501000175',
+  ];
 
   group('limpeza de documento preserva letras do CNPJ alfanumérico', () {
     test('remove máscara e mantém letras em maiúsculas', () {
-      expect(ValidacoesUtils.cleanDocumentNumber('6R.PBZ.3SG/0001-46'), '6RPBZ3SG000146');
-      expect(ValidacoesUtils.cleanDocumentNumber('93.0P6.HZC/D60C-92'), '930P6HZCD60C92');
+      expect(
+        ValidacoesUtils.cleanDocumentNumber('6R.PBZ.3SG/0001-46'),
+        '6RPBZ3SG000146',
+      );
+      expect(
+        ValidacoesUtils.cleanDocumentNumber('93.0P6.HZC/D60C-92'),
+        '930P6HZCD60C92',
+      );
     });
 
     test('converte letras minúsculas para maiúsculas', () {
-      expect(ValidacoesUtils.cleanDocumentNumber('6rpbz3sg000146'), '6RPBZ3SG000146');
+      expect(
+        ValidacoesUtils.cleanDocumentNumber('6rpbz3sg000146'),
+        '6RPBZ3SG000146',
+      );
     });
 
     test('CPF e CNPJ numérico continuam apenas com dígitos', () {
-      expect(ValidacoesUtils.cleanDocumentNumber('123.456.789-09'), '12345678909');
-      expect(ValidacoesUtils.cleanDocumentNumber('19.387.925/0001-65'), '19387925000165');
+      expect(
+        ValidacoesUtils.cleanDocumentNumber('123.456.789-09'),
+        '12345678909',
+      );
+      expect(
+        ValidacoesUtils.cleanDocumentNumber('19.387.925/0001-65'),
+        '19387925000165',
+      );
     });
   });
 
   group('tipo de documento', () {
     test('CNPJ alfanumérico é detectado como CNPJ (tipo 2)', () {
       for (final cnpj in cnpjsAlfanumericos) {
-        expect(ValidacoesUtils.detectDocumentType(cnpj), ValidacoesUtils.tipoCnpj, reason: cnpj);
+        expect(
+          ValidacoesUtils.detectDocumentType(cnpj),
+          ValidacoesUtils.tipoCnpj,
+          reason: cnpj,
+        );
       }
     });
 
     test('CNPJ alfanumérico formatado é detectado como CNPJ (tipo 2)', () {
-      expect(ValidacoesUtils.detectDocumentType('6R.PBZ.3SG/0001-46'), ValidacoesUtils.tipoCnpj);
+      expect(
+        ValidacoesUtils.detectDocumentType('6R.PBZ.3SG/0001-46'),
+        ValidacoesUtils.tipoCnpj,
+      );
     });
 
     test('CPF numérico continua como CPF (tipo 1)', () {
-      expect(ValidacoesUtils.detectDocumentType('12345678909'), ValidacoesUtils.tipoCpf);
+      expect(
+        ValidacoesUtils.detectDocumentType('12345678909'),
+        ValidacoesUtils.tipoCpf,
+      );
     });
   });
 

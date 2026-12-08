@@ -79,10 +79,10 @@
   &#47;&#47; Verificar tamanho
   if (cleanCnpj.length != tamanhoCnpj) return false;
 
-  &#47;&#47; Verificar se contém apenas dígitos
-  if (!RegExp(r&#39;^\d+$&#39;).hasMatch(cleanCnpj)) return false;
+  &#47;&#47; Formato: 12 caracteres alfanuméricos (A-Z ou 0-9) + 2 dígitos verificadores
+  if (!_formatoCnpj.hasMatch(cleanCnpj)) return false;
 
-  &#47;&#47; Verificar se todos os dígitos são iguais (CNPJs inválidos conhecidos)
+  &#47;&#47; Verificar se todos os caracteres são iguais (CNPJs inválidos conhecidos)
   if (_isAllDigitsEqual(cleanCnpj)) return false;
 
   &#47;&#47; Validar dígitos verificadores
@@ -115,7 +115,7 @@
 <footer>
   <span class="no-break">
     serpro_integra_contador_api
-      2.0.16
+      2.0.18
   </span>
   
 </footer>

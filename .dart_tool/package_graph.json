@@ -5,7 +5,7 @@
   "packages": [
     {
       "name": "serpro_integra_contador_api",
-      "version": "2.0.17",
+      "version": "2.0.18",
       "dependencies": [
         "asn1lib",
         "crypto",
@@ -102,6 +102,7 @@
       "dependencies": [
         "characters",
         "collection",
+        "listen",
         "material_color_utilities",
         "meta",
         "sky_engine",
@@ -371,7 +372,7 @@
     },
     {
       "name": "meta",
-      "version": "1.18.0",
+      "version": "1.19.0",
       "dependencies": []
     },
     {
@@ -402,15 +403,17 @@
       "dependencies": []
     },
     {
-      "name": "vector_math",
-      "version": "2.2.0",
-      "dependencies": []
-    },
-    {
       "name": "material_color_utilities",
       "version": "0.13.0",
       "dependencies": [
         "collection"
+      ]
+    },
+    {
+      "name": "listen",
+      "version": "1.0.1",
+      "dependencies": [
+        "meta"
       ]
     },
     {
@@ -529,6 +532,11 @@
         "meta",
         "path"
       ]
+    },
+    {
+      "name": "vector_math",
+      "version": "2.4.4",
+      "dependencies": []
     }
   ],
   "configVersion": 1
